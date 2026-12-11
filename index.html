@@ -3,237 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nicole K.’s professional résumé and project portfolio, featuring data quality, spreadsheet automation, Python tools, AI workflow development, transcription and graphic production.">
-  <title>Nicole K. | Portfolio</title>
+  <meta name="description" content="North Star — practical software projects, data work, and thoughtful AI workflows.">
+  <meta name="theme-color" content="#f4f3ee">
+  <title>North Star | Selected Work</title>
   <style>
-    :root { color-scheme: light; --ink:#202b36; --muted:#596775; --paper:#f5f7f8; --panel:#fff; --line:#dce3e8; --accent:#286b70; --accent-soft:#e7f1f0; --width:920px; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    a { color:var(--accent); text-underline-offset:3px; }
-    .wrap { width:min(var(--width),calc(100% - 36px)); margin:0 auto; }
-    header { padding:64px 0 48px; background:#eaf0f1; border-bottom:1px solid var(--line); }
-    .eyebrow { margin:0 0 12px; color:var(--accent); font-size:.78rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
-    h1 { margin:0; font-size:clamp(2.25rem,7vw,4rem); line-height:1.08; letter-spacing:-.045em; }
-    .intro { max-width:700px; margin:20px 0 0; color:#40505d; font-size:1.13rem; }
-    nav { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:28px; }
-    nav a { font-size:.93rem; font-weight:650; text-decoration:none; }
-    main { padding:38px 0 64px; }
-    section { margin:0 0 22px; padding:30px; background:var(--panel); border:1px solid var(--line); border-radius:16px; }
-    h2 { margin:0 0 18px; font-size:1.35rem; letter-spacing:-.02em; }
-    h3 { margin:0; font-size:1.04rem; }
-    p { margin:10px 0 0; }
-    ul.details { margin:10px 0 0; padding-left:22px; }
-    .meta { margin-top:3px; color:var(--muted); font-size:.91rem; }
-    .entry + .entry { margin-top:22px; padding-top:20px; border-top:1px solid var(--line); }
-    .taglist { display:flex; flex-wrap:wrap; gap:9px; margin:0; padding:0; list-style:none; }
-    .taglist li { padding:7px 11px; border-radius:999px; background:var(--accent-soft); color:#28575a; font-size:.9rem; }
-    .project { border-left:4px solid var(--accent); padding:2px 0 2px 18px; }
-    .note { color:var(--muted); font-size:.9rem; }
-    .contact { background:#eaf0f1; }
-    footer { padding:0 0 32px; color:var(--muted); font-size:.86rem; text-align:center; }
-    @media (max-width:600px) { header { padding:46px 0 34px; } section { padding:23px 20px; border-radius:13px; } main { padding-top:24px; } }
+    :root{color-scheme:light;--ink:#202923;--muted:#647067;--paper:#f4f3ee;--panel:#fffefa;--line:#dedfd6;--accent:#315f50;--soft:#e7eee8;--max:980px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:var(--accent);text-underline-offset:3px}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    header{padding:76px 0 62px;border-bottom:1px solid var(--line)}
+    .brand{font-size:.9rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+    h1{max-width:760px;margin:30px 0 18px;font-size:clamp(2.5rem,7vw,5.3rem);line-height:1.02;letter-spacing:-.06em;font-weight:680}
+    .intro{max-width:680px;color:#4e5a51;font-size:1.16rem}
+    nav{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:30px}
+    nav a{text-decoration:none;font-size:.94rem;font-weight:650}
+    main{padding:42px 0 70px}
+    section{margin:0 0 24px;padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+    h2{margin:0 0 20px;font-size:1.45rem;letter-spacing:-.035em}
+    h3{margin:0;font-size:1.08rem;letter-spacing:-.015em}
+    p{margin:9px 0 0}
+    .muted,.meta{color:var(--muted)}
+    .meta{font-size:.91rem;margin-top:3px}
+    .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .project{padding:20px;border:1px solid var(--line);border-radius:13px;background:#fff}
+    .project p{font-size:.96rem}
+    .status{display:inline-block;margin-top:13px;padding:4px 9px;border-radius:999px;background:var(--soft);color:#315f50;font-size:.78rem;font-weight:650}
+    .entry{padding:18px 0;border-top:1px solid var(--line)}
+    .entry:first-of-type{padding-top:0;border-top:0}
+    ul{padding-left:21px;margin:9px 0 0}
+    li+li{margin-top:5px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skills span{padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:#46534a;font-size:.9rem}
+    .contact{background:#e9eee8}
+    .contact a{font-weight:700}
+    footer{padding:0 0 34px;color:var(--muted);font-size:.85rem}
+    @media(max-width:650px){header{padding:54px 0 42px}.project-grid{grid-template-columns:1fr}section{padding:23px 20px}main{padding-top:25px}}
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
-      <p class="eyebrow">Professional portfolio</p>
-      <h1>Nicole K.</h1>
-      <p class="intro">I bring experience in transcription, inventory quality assurance, digital communications, customer service, and graphic production. I’m now applying that same attention to detail to practical Python tools, data workflows, and AI-assisted systems.</p>
+      <div class="brand">North Star</div>
+      <h1>I like making useful things that work.</h1>
+      <p class="intro">My background is a mix of hands-on operations, quality checking, transcription and visual production. These days, I’m putting that same practical mindset into Python tools, cleaner data and AI-assisted workflows.</p>
       <nav aria-label="Main navigation">
-        <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="resume.md">Resume (Markdown)</a>
+        <a href="#work">Projects</a><a href="#background">Background</a><a href="#skills">Tools & skills</a><a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
   <main class="wrap">
-    <section id="about">
-      <h2>About</h2>
-      <p>My background combines digital communication work with roles where accuracy, attention to detail, and consistent procedures mattered. I have transcribed live telephone conversations, maintained and checked inventory records, investigated discrepancies, prepared operational documentation, and worked with customers and digital communication systems.</p>
-      <p>I am interested in remote project work involving spreadsheet automation, data quality, research, content review, transcription, and digital operations. I bring transferable skills in careful observation, information handling, clear communication, and following defined standards, alongside practical experience building and testing small software tools.</p>
-    </section>
-    <section id="experience">
-      <h2>Professional experience</h2>
-      <div class="entry">
-        <h3>Online Communications | Independent Contractor</h3>
-        <p class="meta">ICF Technology · 2017–2020</p>
-        <ul class="details">
-          <li>Provided online customer service and personalized communication experiences.</li>
-          <li>Managed independent work schedules and production responsibilities.</li>
-          <li>Maintained client relationships and developed a customer base.</li>
-          <li>Operated computer-based communication systems and digital equipment.</li>
-          <li>Used company databases and web-based software while maintaining attention to detail.</li>
-        </ul>
-      </div>
-      <div class="entry">
-        <h3>Transcription / Captioning</h3>
-        <p class="meta">CaptionCall · February–April 2019</p>
-        <ul class="details">
-          <li>Transcribed telephone conversations verbatim for clients with hearing impairments.</li>
-          <li>Maintained accuracy while working with live audio and specialized captioning software.</li>
-          <li>Followed company procedures and applicable FCC regulations.</li>
-          <li>Troubleshot computer and software issues and submitted bug reports.</li>
-          <li>Completed ongoing training and communicated technical or operational issues to supervisors.</li>
-        </ul>
-      </div>
-      <div class="entry">
-        <h3>Warehouse Operations, Inventory Control and Administration</h3>
-        <p class="meta">C&S Wholesale Grocers, Amazon, FedEx and American Citadel Guard · Pennsylvania · 2009–2016</p>
-        <p class="note">Positions included Assistant Manager, Repack Department; Inventory Associate; Inventory Control Quality Assurance; Truck Loader; and Security Guard.</p>
-        <ul class="details">
-          <li>Maintained inventory records and entered operational data into company computer systems.</li>
-          <li>Investigated missing inventory and identified discrepancies.</li>
-          <li>Prepared load sheets, driver manifests, and order documentation.</li>
-          <li>Monitored inventory accuracy, employee pick times, and operational records.</li>
-          <li>Assisted with administrative duties and inventory reporting for departments of 10–20 employees.</li>
-          <li>Followed workplace procedures and documented errors, incidents, and safety concerns.</li>
-        </ul>
-      </div>
-      <div class="entry">
-        <h3>Graphic Artist</h3>
-        <p class="meta">Artistic Imprints and Stitch Art · Pennsylvania · 2007–2009</p>
-        <ul class="details">
-          <li>Created and prepared graphic layouts for signs, apparel, and other printed products.</li>
-          <li>Assisted customers with design decisions and revisions.</li>
-          <li>Operated embroidery machines, heat-transfer equipment, and screen-printing presses, including commercial multi-head embroidery equipment.</li>
-          <li>Produced signage and banners and operated cutting/production plotters.</li>
-          <li>Followed visual specifications and production requirements and assisted with installation and delivery of finished products.</li>
-        </ul>
-      </div>
-      <div class="entry">
-        <h3>Nursing Assistant / Patient Care</h3>
-        <p class="meta">Select Specialty Hospital, Epic Health Services and Homeland Center · Pennsylvania · 2013–2017</p>
-        <ul class="details">
-          <li>Assisted patients with activities of daily living in hospital, nursing home, and home-care settings.</li>
-          <li>Followed care procedures and maintained a respectful, professional environment.</li>
-          <li>Operated and assisted with medical equipment, including oxygen equipment, nebulizers, ventilators, and CPAP machines.</li>
-          <li>Completed CPR training.</li>
-        </ul>
-      </div>
-      <div class="entry">
-        <h3>Sales, Retail and Customer Service</h3>
-        <p class="meta">Ollie’s Bargain Outlets, PacSun, Hess Express/Speedway, Joann Fabrics and Fashion Bug · Pennsylvania · 2006–2014</p>
-        <ul class="details">
-          <li>Assisted customers, answered questions, and resolved service issues.</li>
-          <li>Processed transactions, balanced cash registers, and handled deposits.</li>
-          <li>Maintained accurate inventory counts and organized merchandise.</li>
-          <li>Followed workplace, food-safety, and sanitation procedures.</li>
-        </ul>
+    <section id="work">
+      <h2>Things I’ve been working on</h2>
+      <div class="project-grid">
+        <article class="project">
+          <h3>Spreadsheet Cleaner</h3>
+          <p class="meta">Python · CSV data</p>
+          <p>A small utility for cleaning CSV files. It trims extra whitespace, removes blank and duplicate rows, and creates an audit report so the changes are easy to review. There’s also a preview mode before anything is written.</p>
+          <span class="status">Built and tested</span>
+        </article>
+        <article class="project">
+          <h3>GigScout</h3>
+          <p class="meta">AI workflows · Research and task coordination</p>
+          <p>An evolving project for finding suitable AI-compatible work and coordinating specialist workflows for research, data tasks, writing, coding and checks. The focus is on clear requirements, realistic capability checks and reviewable results.</p>
+          <span class="status">In development</span>
+        </article>
+        <article class="project">
+          <h3>CommunityGuard</h3>
+          <p class="meta">Python · Community moderation</p>
+          <p>A modular approach to community safety tools, starting with a Discord alert workflow and a simulator for testing different moderation situations. The early design keeps people in control of moderation decisions.</p>
+          <span class="status">Prototype</span>
+        </article>
+        <article class="project">
+          <h3>AI workflow experiments</h3>
+          <p class="meta">Agent coordination · Publishing and software workflows</p>
+          <p>Building and testing ways for specialist AI workflows to handle defined pieces of work, report progress and hand results back for review. Current experiments include publishing support and software task coordination.</p>
+          <span class="status">In development</span>
+        </article>
       </div>
     </section>
-    <section id="projects">
-      <h2>Selected independent projects</h2>
-      <div class="project">
-        <h3>Spreadsheet Cleaner</h3>
-        <p class="meta">Python · CSV data cleaning · Local-first utility</p>
-        <p>Designed and built a command-line tool that cleans CSV files through predictable, reviewable operations. It trims leading and trailing whitespace, removes exact duplicate data rows and fully blank rows, and produces a cleaned CSV alongside a JSON audit report.</p>
-        <ul class="details">
-          <li>Includes a preview mode so changes can be reviewed before output is written.</li>
-          <li>Reports processing results and counts in a structured audit file.</li>
-          <li>Uses deterministic processing rather than an AI model, making the cleaning steps transparent and repeatable.</li>
-          <li>Includes automated unit tests and a GitHub Actions test workflow.</li>
-        </ul>
-        <p class="note">A working personal software project. It currently focuses on CSV cleanup; it is not presented as a full Excel workbook or formula-building system.</p>
+    <section id="background">
+      <h2>A bit about my background</h2>
+      <p>I’ve worked in roles where getting the details right mattered: live transcription, inventory control and quality assurance, warehouse administration, customer support, graphic production and patient care.</p>
+      <p>That experience taught me to follow specifications, spot inconsistencies, keep useful records and stay steady when the work is repetitive or time-sensitive. I bring those habits to my current technical projects, where I’m learning by building, testing and improving practical tools.</p>
+      <div class="entry">
+        <h3>Online communications</h3>
+        <p class="meta">ICF Technology · Independent contractor · 2017–2020</p>
+        <p>Handled online customer communication, managed an independent schedule and worked with web-based systems and customer records.</p>
       </div>
       <div class="entry">
-        <div class="project">
-          <h3>GigScout / Gigi</h3>
-          <p class="meta">Python · AI workflow coordination · In development</p>
-          <p>Developing an AI-assisted research and task-coordination system that evaluates online work opportunities and routes suitable tasks to specialist worker workflows. The system is designed to check task requirements, payment and eligibility conditions, and whether a task can be completed safely and accurately.</p>
-          <ul class="details">
-            <li>Uses structured task information and rule-based eligibility checks.</li>
-            <li>Coordinates specialist workflows for research, data processing, writing, coding and verification.</li>
-            <li>Uses review checkpoints and conservative controls rather than claiming work is complete before a deliverable has been produced and checked.</li>
-          </ul>
-          <p class="note">An active prototype, not a finished autonomous service. No claim is made of completed paid client work or fully autonomous earnings.</p>
-        </div>
-      </div>
-
-      <div class="entry">
-        <div class="project">
-          <h3>CommunityGuard AI</h3>
-          <p class="meta">Python · AI-assisted community moderation · In development</p>
-          <p>Designing a modular moderation and staff-alert system for online communities. The development approach starts with a Discord MVP while keeping the moderation engine and event pipeline adaptable to additional platforms.</p>
-          <ul class="details">
-            <li>Implemented an alert-only Discord adapter foundation; platform credentials and deployment are not yet configured.</li>
-            <li>Built a synthetic community simulator with scenarios covering ordinary conversation, harassment, spam, reports, threats, and staff requests.</li>
-            <li>Designed for moderator review rather than automatic punitive actions in the initial version.</li>
-            <li>Planned safeguards include least-privilege permissions, protected credentials, limited evidence retention, and moderator feedback with human approval.</li>
-          </ul>
-          <p class="note">The simulator and initial adapter are development components, not a deployed multi-platform moderation service. Telegram and Signal support remain future extensions.</p>
-        </div>
+        <h3>Transcription and captioning</h3>
+        <p class="meta">CaptionCall · 2019</p>
+        <p>Transcribed live telephone conversations, worked with specialized captioning software and reported technical issues when they came up.</p>
       </div>
       <div class="entry">
-        <div class="project">
-          <h3>Ember Publishing AI</h3>
-          <p class="meta">AI agent workflows · Publishing operations · In development</p>
-          <p>Developing an AI-assisted publishing operations system intended to coordinate research, writing, editorial review, launch preparation, and business analysis for independent publishing projects.</p>
-          <ul class="details">
-            <li>Designed around a central publishing manager and specialist agent roles.</li>
-            <li>Planned workflows include publishing opportunity research and recurring business reviews.</li>
-            <li>Retains human approval for spending, account changes, external communications, and publication decisions.</li>
-          </ul>
-          <p class="note">This is an early development project. The documented scope describes intended workflows, not a completed or autonomous publishing business.</p>
-        </div>
+        <h3>Warehouse operations and inventory control</h3>
+        <p class="meta">C&S Wholesale Grocers, Amazon, FedEx and American Citadel Guard · 2009–2016</p>
+        <p>Worked across inventory, quality assurance, repack operations, loading and administration. Tasks included checking records, investigating discrepancies and preparing operational paperwork.</p>
       </div>
       <div class="entry">
-        <div class="project">
-          <h3>Coding Agent</h3>
-          <p class="meta">Python · Software engineering workflow · Foundation stage</p>
-          <p>Building a specialist coding-agent foundation intended to inspect codebases, implement defined changes, run tests, diagnose failures, and prepare verifiable software updates.</p>
-          <ul class="details">
-            <li>Created a structured task-intake contract that checks for clear goals, acceptance criteria, and a target repository before work begins.</li>
-            <li>Designed to be callable by a larger coordinating system such as GigScout.</li>
-          </ul>
-          <p class="note">The repository currently provides the foundation and operating contract; it is not yet a self-running autonomous coding agent.</p>
-        </div>
+        <h3>Graphic production</h3>
+        <p class="meta">Artistic Imprints and Stitch Art · 2007–2009</p>
+        <p>Prepared artwork and layouts for signs, apparel and printed products, and worked with embroidery, heat-transfer and screen-printing equipment.</p>
       </div>
       <div class="entry">
-        <div class="project">
-          <h3>AI Workforce Manager</h3>
-          <p class="meta">Agent coordination · Planning and control plane · In development</p>
-          <p>Developing a coordinating control plane for a specialist AI-agent workforce. The project organizes agent capabilities, development priorities, task assignments, progress, blockers, and review decisions.</p>
-          <ul class="details">
-            <li>Maintains an evidence-based inventory of specialist agents and their actual capabilities.</li>
-            <li>Coordinates development and testing priorities across worker projects.</li>
-            <li>Documents decisions, current state, backlog, and human approval boundaries.</li>
-          </ul>
-          <p class="note">This is a planning and coordination foundation. A repository or workflow alone does not provide autonomous AI reasoning; that requires a connected and tested model execution path.</p>
-        </div>
-      </div>
-    </section>
-    <section id="education">
-      <h2>Education and certifications</h2>
-      <div class="entry">
-        <h3>Harrisburg Area Community College</h3>
-        <p class="meta">Nurse Aide Certificate · 2013</p>
-      </div>
-      <div class="entry">
-        <h3>Dauphin County AVTS</h3>
-        <p class="meta">Advertising Art and Design · August 2003–June 2007</p>
-        <p>Earned a NOCTI certification in Advertising Art and Design, one of five students in a class of 25 to achieve the certification.</p>
-        <p>Formal training included:</p>
-        <ul class="details">
-          <li>Macromedia Flash and Dreamweaver, and Adobe creative software</li>
-          <li>SoftPlan and perspective drawing</li>
-          <li>Fine arts, drawing, and illustration</li>
-          <li>Print production and printing press processes</li>
-          <li>Sign making, banners, large-format graphics, and cutting/production plotter operation</li>
-        </ul>
-        <p class="note">Software listed reflects historical training during the program.</p>
+        <h3>Additional experience</h3>
+        <p class="meta">Patient care · Retail · Customer service</p>
+        <p>Earlier roles included nursing assistant and home-care work, along with retail and customer-facing positions.</p>
       </div>
     </section>
     <section id="skills">
-      <h2>Skills and strengths</h2>
-      <ul class="taglist">
-        <li>CSV data cleaning</li><li>Python automation (project-based)</li><li>Spreadsheet and data handling</li><li>Data quality checks</li><li>Audit reporting</li><li>Basic software testing</li><li>AI-assisted workflow development</li><li>Task research and evaluation</li><li>Verbatim transcription</li><li>Live-audio accuracy</li><li>Inventory quality assurance</li><li>Discrepancy identification</li><li>Data entry and recordkeeping</li><li>Online research</li><li>Written and verbal communication</li><li>Customer support</li><li>Computer and software troubleshooting</li><li>Following detailed procedures</li><li>Graphic design</li><li>Screen printing</li><li>Sign and banner production</li><li>Plotter operation</li><li>Commercial embroidery</li><li>Digital artwork preparation</li><li>Historical Macromedia and Adobe software training</li><li>SoftPlan</li><li>PC and Mac environments</li><li>Independent work and time management</li>
-      </ul>
+      <h2>Tools & skills</h2>
+      <div class="skills">
+        <span>Python (project-based)</span><span>CSV and data cleaning</span><span>Quality checks</span><span>Basic software testing</span><span>AI-assisted workflows</span><span>Research</span><span>Documentation</span><span>Transcription</span><span>Inventory control</span><span>Data entry</span><span>Customer support</span><span>Technical troubleshooting</span><span>Graphic design</span><span>Print production</span><span>HTML and CSS</span><span>GitHub</span><span>GitHub Actions</span><span>Vercel</span><span>JSON</span>
+      </div>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <h3>Advertising Art and Design</h3>
+        <p class="meta">Dauphin County AVTS · 2003–2007</p>
+        <p>Completed vocational training in graphic design, illustration, print production and sign making. Earned a NOCTI certification.</p>
+      </div>
+      <div class="entry">
+        <h3>Nurse Aide Certificate</h3>
+        <p class="meta">Harrisburg Area Community College · 2013</p>
+      </div>
     </section>
     <section id="contact" class="contact">
       <h2>Get in touch</h2>
-      <p>For work opportunities, collaborations, or professional inquiries, email <a href="mailto:northstarca42@gmail.com">northstarca42@gmail.com</a>.</p>
+      <p>For project work, collaborations or a conversation about something I’ve built, email <a href="mailto:northstarca42@gmail.com">northstarca42@gmail.com</a>.</p>
     </section>
   </main>
-  <footer class="wrap">© 2026 Nicole K.</footer>
+  <footer class="wrap">North Star · Selected work and experience</footer>
 </body>
 </html>
