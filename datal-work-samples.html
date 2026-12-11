@@ -17,7 +17,7 @@ pre{white-space:pre-wrap;background:#f1f3ef;border:1px solid var(--line);border-
 footer{padding:0 0 32px;color:var(--muted);font-size:.85rem}@media(max-width:620px){.grid{grid-template-columns:1fr}section{padding:20px}}
 </style></head><body>
 <header><div class="wrap"><a href="index.html">← Back to North Star portfolio</a><div class="brand" style="margin-top:22px">North Star · Work samples</div><h1>Data, spreadsheets & practical automation</h1>
-<p class="lead">A small set of concrete examples showing how I approach data quality, spreadsheet structure, repeatable processing and reviewable results. All records shown here are synthetic examples created for demonstration; no client or personal data is included.</p></div></header>
+<p class="lead">A small set of concrete examples showing how I approach data quality, spreadsheet structure, repeatable processing and reviewable results. The downloadable datasets and inventory example are synthetic demonstrations, not files produced by a worker. A separate section below describes genuine development-run worker results and current verification limits. No client or personal data is included.</p></div></header>
 <main class="wrap">
 <section id="spreadsheet">
 <span class="tag">Spreadsheet and data work</span><h2>Inventory workbook example</h2>
@@ -50,6 +50,17 @@ Summary units = SUMIF(Inventory[Category],A8,Inventory[Qty On Hand])
 Summary value = SUMIF(Inventory[Category],A8,Inventory[Stock Value])</pre>
 <div class="actions"><a href="samples/inventory-example.csv">Download sample CSV</a><a href="samples/inventory-summary.csv">Download summary CSV</a></div>
 </section>
+<section id="worker-evidence">
+<span class="tag">Actual development work</span><h2>What the spreadsheet worker has actually done</h2>
+<p>The following points describe real development runs and implemented code in the private project. They are separate from the illustrative downloads on this page.</p>
+<div class="grid">
+<div class="tile"><strong>CSV processing run</strong><p class="meta">The worker processed a test CSV and produced a cleaned CSV plus a structured JSON report. This was a genuine worker output, not a hand-written portfolio example.</p></div>
+<div class="tile"><strong>Excel workbook generation</strong><p class="meta">The worker code can create .xlsx workbooks from reviewed specifications, insert formulas, apply formatting, add dropdown validation and freeze panes, then reopen the file to verify workbook structure and formula/validation presence.</p></div>
+<div class="tile"><strong>Quality checks</strong><p class="meta">Workbook checks verify saved structure and configured formulas/validation. The worker does not calculate formula results itself; Excel or a compatible spreadsheet application recalculates them.</p></div>
+<div class="tile"><strong>Current test status</strong><p class="meta">A recent CSV-cleaning test run had 4 passing tests and 1 failing test because the expected whitespace-trim count did not match the actual count. The suite was not fully green at that point.</p></div>
+</div>
+<p class="note">These are development-stage results, not evidence of completed paid client work. The worker is still manually gated. Native Excel PivotTables have not been demonstrated, so this portfolio does not claim PivotTable generation.</p>
+</section>
 <section id="cleaning"><span class="tag">Data quality</span><h2>CSV cleaning and audit trail</h2>
 <p>A separate local-first utility cleans CSV files using explicit options. It can trim leading and trailing whitespace, remove fully blank rows and remove exact duplicate rows. It previews changes by default, writes a separate cleaned copy, and produces a report. The original file is not overwritten and data is not uploaded to a service.</p>
 <div class="grid"><div class="tile"><strong>Input checks</strong><p class="meta">CSV format, file-size limit, headers and row structure.</p></div><div class="tile"><strong>Controlled changes</strong><p class="meta">Only requested cleanup operations are applied; values are not guessed or reinterpreted.</p></div><div class="tile"><strong>Separate output</strong><p class="meta">Cleaned file is saved separately from the source.</p></div><div class="tile"><strong>Audit summary</strong><p class="meta">A JSON report records the processing result for review.</p></div></div>
@@ -63,6 +74,6 @@ Summary value = SUMIF(Inventory[Category],A8,Inventory[Stock Value])</pre>
 <p class="note">All rows above are invented demonstration records, not actual jobs, clients, earnings or completed placements. GigScout is still being developed; no production performance or income claim is made.</p>
 <div class="actions"><a href="samples/gigscout-opportunity-example.csv">Download sample dataset</a></div>
 </section>
-<section><h2>Scope and verification</h2><ul><li>The workbook-generation tests check formula insertion, dropdown validation, freeze panes, workbook reopening and rejection of unsafe external/dynamic formulas.</li><li>The CSV cleaner is deterministic and designed for local processing; it does not infer missing values or change the meaning of data.</li><li>Sample data on this page is synthetic. Results shown are calculated from the displayed sample records.</li><li>Human review remains part of delivery. A successful file-generation or cleanup check does not replace checking the client's requirements.</li></ul></section>
+<section><h2>Scope and verification</h2><ul><li>The inventory workbook and downloadable CSVs are illustrative synthetic examples, not actual worker-produced files.</li><li>Actual development runs have produced a cleaned CSV and JSON report; the recent CSV test suite still had one failing assertion, as disclosed above.</li><li>The workbook worker can generate and structurally verify .xlsx files with formulas and dropdown validation, but formula recalculation and native PivotTable generation are not demonstrated.</li><li>The worker remains manually gated. Human review is part of delivery, and development results are not represented as paid client work.</li></ul></section>
 <section><h2>Contact</h2><p>For spreadsheet, data-cleaning or defined automation tasks: <a href="mailto:northstarca42@gmail.com">northstarca42@gmail.com</a>.</p></section>
 </main><footer class="wrap">North Star · Public work samples · Synthetic demonstration data</footer></body></html>
