@@ -1,0 +1,9 @@
+SKU,Item,Category,Qty On Hand,Reorder Level,Unit Cost
+A-101,Notebook,Stationery,42,15,2.50
+A-102,Pen Set,Stationery,8,12,4.25
+B-201,Desk Lamp,Electronics,6,8,18.00
+B-202,USB Hub,Electronics,19,10,12.50
+C-301,Storage Box,Storage,27,12,6.75
+C-302,File Organizer,Storage,5,9,8.00
+A-103,Planner,Stationery,14,10,5.50
+B-203,Wireless Mouse,Electronics,11,7,14.00
