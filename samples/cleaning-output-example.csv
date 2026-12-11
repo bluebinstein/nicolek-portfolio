@@ -1,0 +1,4 @@
+SKU,Item,Category,Qty On Hand,Reorder Level,Unit Cost
+A-101,Notebook,Stationery,42,15,2.50
+A-102,Pen Set,Stationery,8,12,4.25
+B-201,Desk Lamp,Electronics,6,8,18.00
