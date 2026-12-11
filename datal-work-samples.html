@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Practical data-cleaning, spreadsheet automation and research workflow examples by North Star.">
+<title>Data & Spreadsheet Work | North Star</title>
+<style>
+:root{color-scheme:light;--ink:#202923;--muted:#647067;--paper:#f4f3ee;--panel:#fffefa;--line:#dedfd6;--accent:#315f50;--soft:#e7eee8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(940px,calc(100% - 36px));margin:auto}header{padding:46px 0 30px;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-underline-offset:3px}.brand{font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;font-weight:750;color:var(--accent)}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;letter-spacing:-.05em;margin:18px 0 10px}h2{font-size:1.55rem;letter-spacing:-.03em;margin:0 0 12px}h3{font-size:1.05rem;margin:20px 0 5px}
+.lead{max-width:720px;color:#4e5a51;font-size:1.08rem}main{padding:30px 0 60px}section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;margin:0 0 20px}
+.meta,.note{color:var(--muted);font-size:.92rem}.tag{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--soft);font-size:.8rem;font-weight:650;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0;display:block;overflow-x:auto}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#e7eee8}
+pre{white-space:pre-wrap;background:#f1f3ef;border:1px solid var(--line);border-radius:10px;padding:13px;overflow:auto;font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:15px}.actions a{display:inline-block;padding:9px 13px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-weight:650}
+footer{padding:0 0 32px;color:var(--muted);font-size:.85rem}@media(max-width:620px){.grid{grid-template-columns:1fr}section{padding:20px}}
+</style></head><body>
+<header><div class="wrap"><a href="index.html">← Back to North Star portfolio</a><div class="brand" style="margin-top:22px">North Star · Work samples</div><h1>Data, spreadsheets & practical automation</h1>
+<p class="lead">A small set of concrete examples showing how I approach data quality, spreadsheet structure, repeatable processing and reviewable results. All records shown here are synthetic examples created for demonstration; no client or personal data is included.</p></div></header>
+<main class="wrap">
+<section id="spreadsheet">
+<span class="tag">Spreadsheet and data work</span><h2>Inventory workbook example</h2>
+<p>This sample models a simple inventory workflow: calculate stock value, flag items at or below their reorder level, and summarize stock by category. The workbook structure is designed for Excel or Google Sheets.</p>
+<div class="grid">
+<div class="tile"><strong>Input</strong><p class="meta">SKU, item, category, quantity, reorder threshold and unit cost.</p></div>
+<div class="tile"><strong>Calculated fields</strong><p class="meta">Stock value = quantity × unit cost. Reorder flag compares quantity with threshold.</p></div>
+<div class="tile"><strong>Validation</strong><p class="meta">Category dropdown limits entries to Stationery, Electronics or Storage.</p></div>
+<div class="tile"><strong>Reporting</strong><p class="meta">Summary by category, total units, total stock value and count of items to reorder.</p></div>
+</div>
+<h3>Sample records</h3>
+<table><thead><tr><th>SKU</th><th>Item</th><th>Category</th><th>Qty</th><th>Reorder at</th><th>Unit cost</th><th>Stock value</th><th>Status</th></tr></thead><tbody>
+<tr><td>A-101</td><td>Notebook</td><td>Stationery</td><td>42</td><td>15</td><td>$2.50</td><td>$105.00</td><td>OK</td></tr>
+<tr><td>A-102</td><td>Pen Set</td><td>Stationery</td><td>8</td><td>12</td><td>$4.25</td><td>$34.00</td><td>REORDER</td></tr>
+<tr><td>B-201</td><td>Desk Lamp</td><td>Electronics</td><td>6</td><td>8</td><td>$18.00</td><td>$108.00</td><td>REORDER</td></tr>
+<tr><td>B-202</td><td>USB Hub</td><td>Electronics</td><td>19</td><td>10</td><td>$12.50</td><td>$237.50</td><td>OK</td></tr>
+<tr><td>C-301</td><td>Storage Box</td><td>Storage</td><td>27</td><td>12</td><td>$6.75</td><td>$182.25</td><td>OK</td></tr>
+<tr><td>C-302</td><td>File Organizer</td><td>Storage</td><td>5</td><td>9</td><td>$8.00</td><td>$40.00</td><td>REORDER</td></tr>
+<tr><td>A-103</td><td>Planner</td><td>Stationery</td><td>14</td><td>10</td><td>$5.50</td><td>$77.00</td><td>OK</td></tr>
+<tr><td>B-203</td><td>Wireless Mouse</td><td>Electronics</td><td>11</td><td>7</td><td>$14.00</td><td>$154.00</td><td>OK</td></tr>
+</tbody></table>
+<h3>Example summary report</h3>
+<table><thead><tr><th>Category</th><th>Units on hand</th><th>Stock value</th></tr></thead><tbody>
+<tr><td>Stationery</td><td>64</td><td>$216.00</td></tr><tr><td>Electronics</td><td>36</td><td>$499.50</td></tr><tr><td>Storage</td><td>32</td><td>$222.25</td></tr>
+<tr><th>Total</th><th>132</th><th>$937.75</th></tr></tbody></table>
+<p class="note">The category summary is a formula-based grouped report, not a native Excel PivotTable. A PivotTable version can be added if a client specifically requires one.</p>
+<h3>Formula examples</h3><pre>G2 = D2*F2
+H2 = IF(D2&lt;=E2,"REORDER","OK")
+Summary units = SUMIF(Inventory[Category],A8,Inventory[Qty On Hand])
+Summary value = SUMIF(Inventory[Category],A8,Inventory[Stock Value])</pre>
+<div class="actions"><a href="samples/inventory-example.csv">Download sample CSV</a><a href="samples/inventory-summary.csv">Download summary CSV</a></div>
+</section>
+<section id="cleaning"><span class="tag">Data quality</span><h2>CSV cleaning and audit trail</h2>
+<p>A separate local-first utility cleans CSV files using explicit options. It can trim leading and trailing whitespace, remove fully blank rows and remove exact duplicate rows. It previews changes by default, writes a separate cleaned copy, and produces a report. The original file is not overwritten and data is not uploaded to a service.</p>
+<div class="grid"><div class="tile"><strong>Input checks</strong><p class="meta">CSV format, file-size limit, headers and row structure.</p></div><div class="tile"><strong>Controlled changes</strong><p class="meta">Only requested cleanup operations are applied; values are not guessed or reinterpreted.</p></div><div class="tile"><strong>Separate output</strong><p class="meta">Cleaned file is saved separately from the source.</p></div><div class="tile"><strong>Audit summary</strong><p class="meta">A JSON report records the processing result for review.</p></div></div>
+<h3>Before and after (illustrative)</h3><table><thead><tr><th>Input row</th><th>Issue</th><th>Result</th></tr></thead><tbody><tr><td>" Pen Set "</td><td>Extra whitespace</td><td>"Pen Set"</td></tr><tr><td>Blank row</td><td>Empty record</td><td>Removed when requested</td></tr><tr><td>Repeated SKU A-102 row</td><td>Exact duplicate</td><td>One copy retained when requested</td></tr></tbody></table>
+<div class="actions"><a href="samples/cleaning-input-example.csv">Download messy sample</a><a href="samples/cleaning-output-example.csv">Download cleaned sample</a></div>
+</section>
+<section id="gigscout"><span class="tag">Data workflow · In development</span><h2>GigScout: structured opportunity research</h2>
+<p>GigScout is a private project in development. Its purpose is to collect and organize opportunities, classify them against explicit criteria, and produce reviewable records for human decision-making. This public sample demonstrates the shape of a structured dataset and a simple decision report; it does not expose the private application, source code, live accounts or real opportunity feed.</p>
+<h3>Example data fields</h3><p class="meta">Opportunity ID · source · task type · required skills · location eligibility · compensation model · application cost · AI compatibility · review status</p>
+<h3>Illustrative screening output</h3><table><thead><tr><th>Sample ID</th><th>Task type</th><th>Location</th><th>Cost to apply</th><th>Fit review</th><th>Next step</th></tr></thead><tbody><tr><td>DEMO-001</td><td>Spreadsheet cleanup</td><td>Worldwide</td><td>$0</td><td>Potential fit</td><td>Check sample requirements</td></tr><tr><td>DEMO-002</td><td>Manual data entry</td><td>Country restricted</td><td>$0</td><td>Eligibility unclear</td><td>Verify location rules</td></tr><tr><td>DEMO-003</td><td>Paid AI evaluation</td><td>Worldwide</td><td>$0</td><td>Needs policy review</td><td>Check human effort and terms</td></tr></tbody></table>
+<p class="note">All rows above are invented demonstration records, not actual jobs, clients, earnings or completed placements. GigScout is still being developed; no production performance or income claim is made.</p>
+<div class="actions"><a href="samples/gigscout-opportunity-example.csv">Download sample dataset</a></div>
+</section>
+<section><h2>Scope and verification</h2><ul><li>The workbook-generation tests check formula insertion, dropdown validation, freeze panes, workbook reopening and rejection of unsafe external/dynamic formulas.</li><li>The CSV cleaner is deterministic and designed for local processing; it does not infer missing values or change the meaning of data.</li><li>Sample data on this page is synthetic. Results shown are calculated from the displayed sample records.</li><li>Human review remains part of delivery. A successful file-generation or cleanup check does not replace checking the client's requirements.</li></ul></section>
+<section><h2>Contact</h2><p>For spreadsheet, data-cleaning or defined automation tasks: <a href="mailto:northstarca42@gmail.com">northstarca42@gmail.com</a>.</p></section>
+</main><footer class="wrap">North Star · Public work samples · Synthetic demonstration data</footer></body></html>
